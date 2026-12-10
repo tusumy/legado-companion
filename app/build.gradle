@@ -20,7 +20,7 @@ static def releaseTime() {
     return new Date().format("yyMMddHH", TimeZone.getTimeZone("GMT+8"))
 }
 
-def name = "legado"
+def name = "legado_companion"
 def version = "3." + releaseTime()
 def versionCodeValue = 30000
 // Preserve the published code at this point, then ignore GitHub wrapper merge commits.
@@ -38,6 +38,7 @@ try {
     // Keep source archives buildable when Git is unavailable.
 }
 def armOnly = project.findProperty("armOnly")?.toBoolean() ?: false
+def companionToken = project.findProperty("companionToken") ?: ""
 
 android {
     compileSdk = compile_sdk_version
@@ -63,7 +64,7 @@ android {
         }
     }
     defaultConfig {
-        applicationId "com.legado.app"
+        applicationId "com.aevren.legado.companion"
         minSdk 23
         targetSdk 36
         versionCode = versionCodeValue
@@ -92,6 +93,8 @@ android {
 
         buildConfigField "String", "Cronet_Version", "\"$CronetVersion\""
         buildConfigField "String", "Cronet_Main_Version", "\"$CronetMainVersion\""
+        buildConfigField "String", "COMPANION_URL", "\"https://reader.aevren.kdns.fr\""
+        buildConfigField "String", "COMPANION_TOKEN", "\"$companionToken\""
 
         javaCompileOptions {
             annotationProcessorOptions {
