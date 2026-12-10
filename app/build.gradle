@@ -65,7 +65,8 @@ android {
     }
     defaultConfig {
         applicationId "com.aevren.legado.companion"
-        minSdk 23
+        // htmlunit-core-js 5.3 uses MethodHandle APIs that D8 supports on Android O+.
+        minSdk 26
         targetSdk 36
         versionCode = versionCodeValue
         versionName version
