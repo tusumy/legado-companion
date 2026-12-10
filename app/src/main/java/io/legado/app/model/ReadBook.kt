@@ -38,6 +38,7 @@ import io.legado.app.help.book.simulatedTotalChapterNum
 import io.legado.app.help.book.update
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.ReadBookConfig
+import io.legado.app.help.companion.CompanionSync
 import io.legado.app.help.coroutine.Coroutine
 import io.legado.app.help.globalExecutor
 import io.legado.app.model.localBook.TextFile
@@ -1615,6 +1616,7 @@ object ReadBook : CoroutineScope by MainScope() {
                         updateReadAloud = updateReadAloud
                     )
                     callBack?.contentLoadFinish()
+                    CompanionSync.chapterReady(book, textChapter, durChapterPos)
                 }
 
                 -1 -> prevChapterLoadingLock.withLock {
